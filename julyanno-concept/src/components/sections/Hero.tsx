@@ -6,6 +6,7 @@ import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { useIsoLayoutEffect } from "@/lib/useIsoLayoutEffect";
 import HeroShader from "../HeroShader";
 import Magnetic from "../motion/Magnetic";
+import Logo from "../ui/Logo";
 import BookingButton from "../ui/BookingButton";
 import OpenStatus from "../ui/OpenStatus";
 import { ArrowDown } from "../ui/Icons";
@@ -21,19 +22,29 @@ export default function Hero() {
 
     const ctx = gsap.context(() => {
       // État initial (avant la fin de l'intro)
-      gsap.set(".h-letter", { yPercent: 115 });
-      gsap.set(".h-concept", { opacity: 0, x: 40 });
+      gsap.set(".h-title .logo-top", { opacity: 0 });
+      gsap.set(".h-title .logo-bottom", { opacity: 0, x: 60 });
       gsap.set(".h-tag", { yPercent: 110 });
       gsap.set(".h-fade", { opacity: 0, y: 24 });
       gsap.set(".h-rule", { scaleX: 0 });
 
       const intro = gsap.timeline({ paused: true });
       intro
-        .to(".h-letter", { yPercent: 0, duration: 1.6, stagger: 0.05, ease: "expo.out" })
-        .to(".h-rule", { scaleX: 1, duration: 1.6, ease: "expo.inOut" }, 0.2)
-        .to(".h-concept", { opacity: 1, x: 0, duration: 1.4 }, 0.5)
+        // Le logo s'allume comme un néon, puis CONCEPT glisse en place
+        .to(".h-title .logo-top", { keyframes: { opacity: [0, 1, 0.2, 1, 0.55, 1] }, duration: 0.9, ease: "none" })
+        .to(".h-title .logo-bottom", { opacity: 1, x: 0, duration: 1.4 }, 0.55)
+        .to(".h-rule", { scaleX: 1, duration: 1.6, ease: "expo.inOut" }, 0.4)
+        .fromTo(".h-title .logo-sheen", { attr: { x: -180 } }, { attr: { x: 760 }, duration: 1.6, ease: "power2.inOut" }, 0.9)
         .to(".h-tag", { yPercent: 0, duration: 1.2, stagger: 0.12 }, 0.6)
         .to(".h-fade", { opacity: 1, y: 0, duration: 1.2, stagger: 0.08 }, 0.9);
+
+      // Reflet lumineux qui repasse sur le logo toutes les quelques secondes
+      const sheen = gsap.fromTo(
+        ".h-title .logo-sheen",
+        { attr: { x: -180 } },
+        { attr: { x: 760 }, duration: 1.8, ease: "power2.inOut", repeat: -1, repeatDelay: 5, paused: true },
+      );
+      intro.eventCallback("onComplete", () => sheen.play());
 
       const play = () => intro.play();
       if (window.__introDone) play();
@@ -42,7 +53,7 @@ export default function Hero() {
       // Scroll : le titre s'éloigne en profondeur, les lettres s'écartent
       gsap
         .timeline({ scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: 0.6 } })
-        .to(".h-title", { yPercent: -35, scale: 0.92, letterSpacing: "0.06em", opacity: 0.15, ease: "none" }, 0)
+        .to(".h-title", { yPercent: -35, scale: 0.9, opacity: 0.15, ease: "none" }, 0)
         .to(".h-content", { yPercent: -60, opacity: 0, ease: "none" }, 0)
         .to(".h-canvas", { scale: 1.15, ease: "none" }, 0);
 
@@ -85,25 +96,17 @@ export default function Hero() {
             <br />
             Tucquegnieux — 54
           </p>
-          <p className="h-fade hidden text-right md:block">
-            <span className="eyebrow text-bone/60">Coupe · Barbe · Transformation</span>
-          </p>
+          <a href={site.socials.instagram ?? "#contact"} target="_blank" rel="noopener" className="h-fade link-underline eyebrow hidden text-bone/60 md:inline">
+            @julyanno_concept
+          </a>
         </div>
 
         <h1 id="hero-title" className="h-title origin-left will-change-transform">
           <span className="sr-only">JULYANNO Concept — salon de coiffure homme et barbier à Tucquegnieux</span>
-          <span aria-hidden="true" className="block overflow-hidden">
-            <span className="display flex text-[clamp(3rem,16.4vw,19rem)] lg:text-[clamp(3rem,17.2vw,19rem)] leading-[0.82]">
-              {"JULYANNO".split("").map((l, i) => (
-                <span key={i} className="h-letter inline-block will-change-transform">
-                  {l}
-                </span>
-              ))}
-            </span>
-          </span>
-          <span aria-hidden="true" className="mt-3 flex items-center gap-5 md:mt-1">
-            <span className="h-rule hairline block flex-1 origin-left !bg-bone/25" />
-            <span className="h-concept display-italic text-[clamp(1.9rem,5.4vw,5.6rem)] leading-none text-brass">Concept</span>
+          <Logo id="hero-logo" glow sheen decorative className="block h-auto w-full max-w-[1240px] overflow-visible text-bone" />
+          <span aria-hidden="true" className="mt-6 flex items-center gap-5 md:mt-8">
+            <span className="h-rule hairline block flex-1 origin-left !bg-bone/20" />
+            <span className="eyebrow text-bone/50">Coupe · Barbe · Transformation</span>
           </span>
         </h1>
 

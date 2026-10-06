@@ -13,6 +13,7 @@ export function localBusinessJsonLd() {
       "Salon de coiffure homme et barbier à Tucquegnieux : coupes, barbe, rasage et transformations.",
     url: site.url,
     image: `${site.url}/og.png`,
+    logo: `${site.url}/logo.svg`,
     priceRange: "15 € – 35 €",
     currenciesAccepted: "EUR",
     address: {
@@ -75,6 +76,10 @@ export const faq = [
   {
     q: "Combien coûte une coupe homme à Tucquegnieux chez JULYANNO ?",
     a: "La coupe +10 ans est à 20 €, la coupe -10 ans à 15 €, la coupe barbe à 25 €. Les transformations vont de 30 € à 35 €.",
+  },
+  {
+    q: "Comment prendre rendez-vous ?",
+    a: "En ligne sur Fresha, via le bouton « Prendre rendez-vous » : vous choisissez la prestation et le créneau qui vous conviennent.",
   },
   {
     q: "Proposez-vous la taille et le rasage de barbe ?",

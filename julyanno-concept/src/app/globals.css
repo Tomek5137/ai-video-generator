@@ -43,7 +43,7 @@ html[data-theme="smoke"] {
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
-  --font-display: "Bodoni Moda Variable", "Bodoni 72", "Didot", Georgia, serif;
+  --font-display: "Saira Variable", "Eurostile", "Arial Narrow", system-ui, sans-serif;
   --font-sans: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -95,17 +95,31 @@ video {
 }
 
 /* ───────────────────────── Typo ───────────────────────── */
+/* Saira : sans large et carrée, dans l'esprit du logo officiel */
+.font-display {
+  font-weight: 300;
+  font-stretch: 104%;
+  letter-spacing: -0.01em;
+}
 .display {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.035em;
-  line-height: 0.88;
+  font-weight: 300;
+  font-stretch: 106%;
+  letter-spacing: -0.025em;
+  line-height: 0.92;
+  text-transform: uppercase;
 }
 .display-italic {
   font-family: var(--font-display);
   font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  font-stretch: 112%;
+  letter-spacing: -0.015em;
+}
+
+/* Halo du logo (comme sur l'identité officielle) */
+.logo-glow {
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.45)) drop-shadow(0 0 12px rgba(255, 255, 255, 0.2));
 }
 .eyebrow {
   font-family: var(--font-sans);

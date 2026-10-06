@@ -1,5 +1,6 @@
 import { site, fullAddress, mapsDirectionsUrl } from "@/content/site";
 import BookingButton from "../ui/BookingButton";
+import { LogoImg } from "../ui/Logo";
 
 const nav = [
   { href: "#salon", label: "Le salon" },
@@ -68,13 +69,9 @@ export default function Footer() {
           )}
         </div>
 
-        <p
-          aria-hidden="true"
-          className="display mt-24 select-none whitespace-nowrap text-center text-[17.6vw] leading-[0.78] tracking-[-0.04em] text-bone/[0.06] md:mt-32"
-          data-parallax="-0.12"
-        >
-          JULYANNO
-        </p>
+        <div aria-hidden="true" className="mt-24 select-none opacity-[0.07] md:mt-32" data-parallax="-0.12">
+          <LogoImg alt="" className="h-auto w-full" />
+        </div>
 
         <div className="mt-8 flex flex-col gap-4 border-t border-line pt-8 text-xs text-muted md:flex-row md:items-center md:justify-between">
           <p>

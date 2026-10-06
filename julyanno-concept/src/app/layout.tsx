@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/bodoni-moda/index.css";
-import "@fontsource-variable/bodoni-moda/wght-italic.css";
+import "@fontsource-variable/saira/standard.css";
+import "@fontsource-variable/saira/standard-italic.css";
 import "@fontsource-variable/manrope/index.css";
 import "./globals.css";
 import { site, fullAddress } from "@/content/site";

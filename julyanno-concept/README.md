@@ -5,7 +5,8 @@ Coiffeur homme & barbier · 148 Rue Loris Batignani, 54640 Tucquegnieux.
 ## Direction artistique — « Noir atelier »
 
 - **Palette** : noir d'encre `#0A0A09`, ivoire chaud `#ECE6DA`, un seul accent laiton `#C6A15B`.
-- **Typographie** : Bodoni Moda (titres, italiques éditoriales) + Manrope (texte, capitales espacées).
+- **Logo officiel** vectorisé (`public/logo.svg`, `src/content/logo-paths.ts`) avec son halo lumineux : allumage façon néon et reflet laiton dans le hero.
+- **Typographie** : Saira (sans large et carrée, dans l'esprit du logo : light pour les titres, bold italique pour les accents) + Manrope (texte).
 - **Motion** : fumée + faisceau lumineux en WebGL dans le hero, scroll inertiel (Lenis),
   révélations au scroll (GSAP ScrollTrigger), sections épinglées (savoir-faire horizontal,
   AVANT → APRÈS), la page change de couleur en descendant (noir → fumée → ivoire → noir).
@@ -46,7 +47,9 @@ gallery: [
 
 Conseil : photos en JPEG/WebP, ~1600 px de large maximum.
 
-**Logo** : le logotype actuel est typographique et provisoire (`src/components/ui/Wordmark.tsx`, `public/icon.svg`, `public/og.png`). Il suffit de le remplacer dès réception du logo officiel.
+**Déjà branchés** : réservation Fresha (`bookingUrl`) et Instagram `@julyanno_concept`.
+
+**Logo** : composant `src/components/ui/Logo.tsx` (inline, animable) et `LogoImg` (fichier `public/logo.svg`). Favicon = le « J » du logo.
 
 ## SEO local
 

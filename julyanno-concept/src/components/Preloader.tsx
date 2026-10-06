@@ -43,7 +43,12 @@ export default function Preloader() {
         window.__lenis?.start();
       },
     });
-    tl.from(el.querySelectorAll(".pl-letter"), { yPercent: 120, duration: 0.9, stagger: 0.04, ease: "expo.out" })
+    // Allumage façon néon, fidèle au halo du logo
+    tl.to(el.querySelector(".pl-logo"), {
+      keyframes: { opacity: [0, 0.9, 0.15, 1, 0.4, 1] },
+      duration: 0.8,
+      ease: "none",
+    })
       .to(counter, {
         v: 100,
         duration: 1.0,
@@ -53,7 +58,7 @@ export default function Preloader() {
         },
       }, 0)
       .to(el.querySelector(".pl-bar"), { scaleX: 1, duration: 1.0, ease: "power2.inOut" }, 0)
-      .to(el.querySelectorAll(".pl-letter"), { yPercent: -120, duration: 0.6, stagger: 0.025, ease: "expo.in" }, 1.05)
+      .to(el.querySelector(".pl-logo"), { scale: 0.92, opacity: 0, filter: "blur(6px)", duration: 0.6, ease: "expo.in" }, 1.05)
       .add(finish, 1.45)
       .to(el, { clipPath: "inset(0% 0% 100% 0%)", duration: 1.0, ease: "expo.inOut" }, 1.35);
 
@@ -69,14 +74,8 @@ export default function Preloader() {
       style={{ clipPath: "inset(0% 0% 0% 0%)" }}
       aria-hidden="true"
     >
-      <div className="overflow-hidden">
-        <div className="flex font-display text-[clamp(2.5rem,9vw,7rem)] tracking-[0.12em]">
-          {"JULYANNO".split("").map((l, i) => (
-            <span key={i} className="pl-letter inline-block">
-              {l}
-            </span>
-          ))}
-        </div>
+      <div className="pl-logo w-[min(72vw,520px)] opacity-0">
+        <img src="/logo.svg" alt="" width={634} height={130} className="logo-glow h-auto w-full" />
       </div>
       <div className="absolute bottom-10 left-[var(--gutter)] right-[var(--gutter)] flex items-end justify-between gap-6">
         <span className="eyebrow opacity-60">Tucquegnieux</span>

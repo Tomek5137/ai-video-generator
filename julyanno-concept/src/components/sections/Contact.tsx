@@ -29,7 +29,9 @@ export default function Contact() {
           <div className="mt-12 space-y-6" data-reveal="fade">
             <p className="text-sm uppercase tracking-[0.2em] text-muted">Réservation</p>
             {site.bookingUrl ? (
-              <p className="lede max-w-md">Réservez en ligne en quelques secondes : choisissez votre prestation et votre créneau.</p>
+              <p className="lede max-w-md">
+                Réservez en ligne{site.bookingProvider ? ` sur ${site.bookingProvider}` : ""} : choisissez votre prestation et votre créneau, en quelques secondes.
+              </p>
             ) : (
               <p className="lede max-w-md">
                 Pour prendre rendez-vous, passez au salon aux heures d&apos;ouverture : on trouve le créneau ensemble.

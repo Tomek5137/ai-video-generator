@@ -44,7 +44,9 @@ export const site = {
   },
 
   /** Lien de réservation en ligne (Planity, etc.). `null` = aucun lien fourni. */
-  bookingUrl: null as string | null,
+  bookingUrl: "https://www.fresha.com/fr/a/julyanno-concept-tucquegnieux-148-rue-loris-batignani-fxkpyfr7?pId=2874807" as string | null,
+  /** Nom de la plateforme de réservation (affiché dans les textes) */
+  bookingProvider: "Fresha" as string | null,
 
   /** Coordonnées — `null` tant que non fournies (aucune donnée inventée). */
   contact: {
@@ -53,7 +55,7 @@ export const site = {
   },
 
   socials: {
-    instagram: null as string | null,
+    instagram: "https://www.instagram.com/julyanno_concept/" as string | null,
     facebook: null as string | null,
     tiktok: null as string | null,
   },

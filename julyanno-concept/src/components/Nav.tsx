@@ -5,7 +5,7 @@ import { site, fullAddress, mapsDirectionsUrl } from "@/content/site";
 import { gsap } from "@/lib/gsap";
 import BookingButton from "./ui/BookingButton";
 import OpenStatus from "./ui/OpenStatus";
-import Wordmark from "./ui/Wordmark";
+import { LogoImg } from "./ui/Logo";
 
 const links = [
   { href: "#salon", label: "Le salon" },
@@ -80,7 +80,7 @@ export default function Nav() {
       >
         <nav className="container-lux flex h-[var(--nav-h)] items-center justify-between gap-6" aria-label="Navigation principale">
           <a href="#top" className="relative z-[2]" aria-label="JULYANNO Concept — accueil">
-            <Wordmark />
+            <LogoImg alt="" className="h-[22px] w-auto md:h-[26px]" />
           </a>
 
           <ul className="hidden items-center gap-7 lg:flex xl:gap-9">
